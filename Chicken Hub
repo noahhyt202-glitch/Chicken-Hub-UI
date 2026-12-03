@@ -442,8 +442,8 @@ function Library.new(opts)
 		if Themes[savedTheme] then self.Theme, self.ThemeName = Themes[savedTheme], savedTheme end
 	end
 
-	local parentGui = (type(gethui) == "function" and gethui()) or player:WaitForChild("PlayerGui")
-	local guiName = "ChickenUI_" .. tostring(opts.Name or opts.Title or "Hub")
+local parentGui = (type(gethui) == "function" and gethui()) or game:GetService("CoreGui")
+local guiName = "ChickenUI_" .. tostring(opts.Name or opts.Title or "Hub")
 	local old = parentGui:FindFirstChild(guiName)
 	if old then old:Destroy() end
 
